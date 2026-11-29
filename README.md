@@ -13,12 +13,12 @@ python src/main.py
 
 On Windows, activate with `.venv\Scripts\activate`.
 
-The default game is you against the bot. Play as White by typing moves like `e2 e4`. Type `q` to quit.
+Running `src/main.py` opens the Pygame game. Play as White by clicking a piece and then a marked square.
 
 The repo includes a lightweight trained model (about 27 MB) at `src/data/chess_model.joblib`. This is the newest saved model and loads automatically. No training or extra download is needed.
 
 - `python src/main.py watch` runs a game between two bots.
-- `python src/main.py board` opens a Pygame board preview. Mouse controls are unfinished.
+- `python src/main.py terminal` plays against the bot in the terminal. Enter moves like `e2 e4` or type `q` to quit.
 - `PYTHONPATH=src python -m bot.nn` trains a new model from `.pgn` or `.pgn.zst` files in `src/data` and replaces the default model. Training limits are in `src/bot/nn.py`.
 - `PYTHONPATH=src python -m bot.create_dataset < games.pgn` saves positions and moves to `lichess_training_data.npz`.
 
