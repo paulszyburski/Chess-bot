@@ -5,7 +5,7 @@ class Board:
         self.board = self.initialize_board()
 
     def initialize_board(self,):
-        board = [[[None] for i in range(8)] for _ in range(8)]
+        board = [[None for _ in range(8)] for _ in range(8)]
         
         for row, color in [(1, "white"), (6, "black")]:
             for column in range(8):
