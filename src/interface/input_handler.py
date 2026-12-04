@@ -19,15 +19,31 @@ class InputHandler:
         return row, col
 
     def handle_event(self, event, chess_board):
-        if event.type != pygame.MOUSEBUTTONDOWN:
-            return
-
-        if event.button != 1:
-            return
+        if event.type != pygame.MOUSEBUTTONDOWN or event.button != 1:
+            return False
+        if chess_board.side_to_move != "white":
+            return False
 
         position = self.mouse_to_board_position(event.pos)
+        row, col = position
+        if not (0 <= row < 8 and 0 <= col < 8):
+            return False
 
-        if self.selected_position is None:
-            self.select_piece(chess_board, position)
+        if position in self.legal_moves:
+            chess_board.make_move(self.selected_position, position)
+            self.selected_position = None
+            self.legal_moves = []
+            return True
+
+        piece = chess_board.get_piece(position)
+        if (
+            piece is not None
+            and piece.color == "white"
+            and position != self.selected_position
+        ):
+            self.selected_position = position
+            self.legal_moves = chess_board.get_legal_moves(piece)
         else:
-            self.try_move(chess_board, position)
+            self.selected_position = None
+            self.legal_moves = []
+        return False

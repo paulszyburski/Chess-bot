@@ -2,7 +2,14 @@ from pathlib import Path
 
 import pygame
 
-from .settings import BOARD_SIZE, DARK_SQUARE_COLOR, LIGHT_SQUARE_COLOR, SQUARE_SIZE
+from .settings import (
+    BOARD_SIZE,
+    DARK_SQUARE_COLOR,
+    LEGAL_MOVE_COLOR,
+    LIGHT_SQUARE_COLOR,
+    SELECTED_COLOR,
+    SQUARE_SIZE,
+)
 
 ASSET_DIR = Path(__file__).resolve().parents[2] / "assets"
 
@@ -53,6 +60,17 @@ class BoardRenderer:
 
                 self.screen.blit(piece_image, (x, y))
 
-    def draw(self):
+    def draw(self, selected_position=None, legal_moves=()):
         self.screen.blit(self.board_surface, (0, 0))
+        if selected_position is not None:
+            row, col = selected_position
+            square = pygame.Rect(
+                col * SQUARE_SIZE, (7 - row) * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE
+            )
+            pygame.draw.rect(self.screen, SELECTED_COLOR, square)
         self.draw_pieces(self.board)
+        for row, col in legal_moves:
+            square = pygame.Rect(
+                col * SQUARE_SIZE, (7 - row) * SQUARE_SIZE, SQUARE_SIZE, SQUARE_SIZE
+            )
+            pygame.draw.rect(self.screen, LEGAL_MOVE_COLOR, square, width=3)
